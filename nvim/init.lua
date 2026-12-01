@@ -94,6 +94,7 @@ require("lazy").setup({
     config = function()
       vim.lsp.enable("clangd")              -- Enable C/C++ language server
       vim.lsp.enable("pyright")             -- Enable Python language server
+      vim.lsp.enable("ruff")		    -- linter + formatter
 
       -- Buffer-local LSP keybindings attached only when an LSP server is active
       vim.api.nvim_create_autocmd("LspAttach", {
@@ -103,6 +104,7 @@ require("lazy").setup({
           vim.keymap.set("n", "K", vim.lsp.buf.hover, opts)                -- Show hover documentation / type signature
           vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename, opts)      -- Rename symbol across project
           vim.keymap.set("n", "<leader>ca", vim.lsp.buf.code_action, opts) -- Trigger quickfix / code actions
+	  vim.keymap.set("n", "<leader>f", vim.lsp.buf.format, opts)	   -- Format current buffer via LSP
           vim.keymap.set("n", "<leader>d", vim.diagnostic.open_float, opts)-- Open floating diagnostic message
           vim.keymap.set("n", "[d", vim.diagnostic.goto_prev, opts)        -- Jump to previous diagnostic
           vim.keymap.set("n", "]d", vim.diagnostic.goto_next, opts)        -- Jump to next diagnostic
